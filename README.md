@@ -24,3 +24,5 @@ venv\Scripts\python app.py
 ```
 
 Server starts on `http://0.0.0.0:5000`. Open the printed IP in a browser.
+
+Works within the same **LAN** — any device (phone, tablet, laptop) connected to the same WiFi can access the chat via the admin's local IP.
