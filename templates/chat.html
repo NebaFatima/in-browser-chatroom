@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ room.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <a href="/dashboard" class="btn-back">&larr; Dashboard</a>
+            <h3>{{ room.title }}</h3>
+            <span class="role-badge">{{ role|upper }}</span>
+            {% if is_admin %}
+                <button id="end-chat-btn" class="btn-end" onclick="endChat()">End Chat</button>
+            {% endif %}
+        </div>
+
+        <div id="chat-box"></div>
+
+        <div id="input-area">
+            <input type="text" id="message" placeholder="Type message..." autocomplete="off">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+
+        <p id="chat-status"></p>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+    <script>
+        const chatId = "{{ chat_id }}";
+        const role = "{{ role }}";
+        const senderLabel = "{{ sender_label }}";
+    </script>
+    <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>

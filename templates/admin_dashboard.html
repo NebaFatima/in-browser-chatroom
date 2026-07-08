@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="dashboard">
+        <div class="dashboard-header">
+            <h2>My Chat Rooms</h2>
+            <a href="/logout" class="btn-link">Logout</a>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for msg in messages %}
+                    <p class="flash">{{ msg }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/room/create" class="create-room-form">
+            <input type="text" name="title" placeholder="New room title..." required>
+            <button type="submit" class="btn-create">Add New +</button>
+        </form>
+
+        {% if rooms %}
+            {% for room in rooms %}
+            <div class="room-card">
+                <div class="room-info">
+                    <h3>{{ room.title }}</h3>
+                    <span class="status {{ 'active' if room.is_active else 'closed' }}">
+                        {{ 'Active' if room.is_active else 'Closed' }}
+                    </span>
+                    <span class="member-count">{{ room.member_count }} members</span>
+                </div>
+                <div class="room-link">
+                    <label>Share this link:</label>
+                    <input type="text" value="http://{{ local_ip }}:5000/join/{{ room.chat_id }}" readonly onclick="this.select()">
+                </div>
+                {% if room.is_active %}
+                <div class="room-actions">
+                    <a href="/chat/{{ room.chat_id }}" class="btn-open-chat">Open Chat</a>
+                </div>
+                {% endif %}
+                {% if room.members %}
+                <details class="members-section">
+                    <summary>View Member Details</summary>
+                    <table class="members-table">
+                        <tr>
+                            <th>Name</th>
+                            <th>Dept ID</th>
+                            <th>Roll Number</th>
+                        </tr>
+                        {% for m in room.members %}
+                        <tr>
+                            <td>{{ m.name }}</td>
+                            <td>{{ m.dept_id }}</td>
+                            <td>{{ m.roll_number }}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </details>
+                {% else %}
+                    <p class="no-members">No members yet.</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="no-rooms">No chat rooms yet. Create one!</p>
+        {% endif %}
+    </div>
+</body>
+</html>
